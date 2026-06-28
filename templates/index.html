@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Insight | Flask AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-card">
+            <div class="hero-copy">
+                <h1>Emotion Insight</h1>
+                <p class="subtitle">
+                    A Flask web application that performs lightweight AI-style emotion
+                    analysis on user text and returns a predicted emotional tone.
+                </p>
+                <div class="feature-row">
+                    <span>Flask</span>
+                    <span>Python</span>
+                    <span>NLP Logic</span>
+                </div>
+            </div>
+
+            <form class="analyzer-form" method="post" action="/analyze">
+                <label for="text">Enter text to analyze</label>
+                <textarea
+                    id="text"
+                    name="text"
+                    rows="8"
+                    placeholder="Example: I am excited and proud that I completed my AI Flask certification project."
+                >{{ text or '' }}</textarea>
+                <button type="submit">Analyze Emotion</button>
+            </form>
+        </section>
+
+        {% if result %}
+            {% if result.success %}
+                <section class="results-grid">
+                    <article class="result-card highlight">
+                        <p class="card-label">Primary Emotion</p>
+                        <h2>{{ result.top_emotion|title }}</h2>
+                        <p class="confidence">Confidence: {{ result.confidence }}%</p>
+                    </article>
+
+                    <article class="result-card">
+                        <p class="card-label">Word Count</p>
+                        <h2>{{ result.word_count }}</h2>
+                        <p>Processed tokens from the submitted text.</p>
+                    </article>
+
+                    <article class="result-card">
+                        <p class="card-label">Keywords</p>
+                        <h2>
+                            {% if result.keywords %}
+                                {{ result.keywords|join(', ') }}
+                            {% else %}
+                                No keywords
+                            {% endif %}
+                        </h2>
+                        <p>Most frequent informative terms from the input.</p>
+                    </article>
+                </section>
+
+                <section class="score-card">
+                    <p class="card-label">Emotion Score Breakdown</p>
+                    <div class="score-list">
+                        {% for emotion, score in result.emotion_scores.items() %}
+                            <div class="score-item">
+                                <span>{{ emotion|title }}</span>
+                                <strong>{{ score }}</strong>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% else %}
+                <section class="message-card">
+                    <p>{{ result.message }}</p>
+                </section>
+            {% endif %}
+        {% endif %}
+    </main>
+</body>
+</html>
