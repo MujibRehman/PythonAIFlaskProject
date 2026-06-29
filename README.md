@@ -66,3 +66,8 @@ I am excited and proud that I completed my AI Flask certification project.
 ## Note
 
 The emotion detection in this version is rule-based and uses a custom keyword lexicon. It uses Flask + Python logic, and it can later be upgraded to use real AI API.
+
+## Screenshot
+<img width="1148" height="835" alt="image" src="https://github.com/user-attachments/assets/9ffa3f12-5675-40c9-88e6-5a4ae28dd87d" />
+<img width="1133" height="860" alt="image" src="https://github.com/user-attachments/assets/fa0f527f-e86e-414a-ba84-a3953dc4f421" />
+
